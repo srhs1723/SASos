@@ -24,7 +24,7 @@ $(ISO_FILE): $(EFI_APP)
 	cp $(EFI_APP) $(ISO_DIR)/EFI/SAS/sas.efi
 	cp $(EFI_APP) $(ISO_DIR)/EFI/BOOT/BOOTX64.EFI
 	cp src/startup.nsh $(ISO_DIR)/startup.nsh
-	xorriso -as mkisofs -r -o $(ISO_FILE) -e EFI/BOOT/BOOTX64.EFI -no-emul-boot $(ISO_DIR)
+	xorriso -as mkisofs -r -o $(ISO_FILE) -V "SAS OS" --efi-boot-part --efi-boot-image -isohybrid-gpt-basdat -e EFI/BOOT/BOOTX64.EFI -no-emul-boot $(ISO_DIR)
 
 clean:
 	rm -rf build $(ISO_DIR) $(ISO_FILE)
